@@ -1,0 +1,88 @@
+<UserControl x:Class="WinWidgets.Views.ClockSolar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <UserControl.Resources>
+        <DropShadowEffect x:Key="SunGlow" Color="#FFDD00" BlurRadius="25" ShadowDepth="0" Opacity="1"/>
+        <DropShadowEffect x:Key="MoonGlow" Color="#FFFFFF" BlurRadius="30" ShadowDepth="0" Opacity="0.8"/>
+    </UserControl.Resources>
+    
+    <Grid>
+        <!-- Main Card with Rounded Corners -->
+        <Border x:Name="CardBorder" CornerRadius="40" ClipToBounds="True">
+            <Border.Background>
+                <LinearGradientBrush x:Name="SkyGradient" StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop x:Name="SkyTop" Color="#60B0FF" Offset="0.0"/>
+                    <GradientStop x:Name="SkyBottom" Color="#A0D8FF" Offset="1.0"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            
+            <Grid>
+                <!-- Solar Arc (The Curve) -->
+                <!-- Using an Ellipse clipped to show only the top arc -->
+                <Canvas ClipToBounds="True">
+                    <!-- The arc is an ellipse partially visible -->
+                    <Ellipse x:Name="SolarArc" Width="350" Height="250" 
+                             Canvas.Left="-25" Canvas.Top="100"
+                             Stroke="#50FFFFFF" StrokeThickness="4" Fill="Transparent">
+                        <Ellipse.Effect>
+                            <BlurEffect Radius="2"/>
+                        </Ellipse.Effect>
+                    </Ellipse>
+                    
+                    <!-- Arc Glow (Soft) -->
+                    <Ellipse x:Name="ArcGlow" Width="350" Height="250" 
+                             Canvas.Left="-25" Canvas.Top="100"
+                             Stroke="#20FFFFFF" StrokeThickness="20" Fill="Transparent">
+                        <Ellipse.Effect>
+                            <BlurEffect Radius="15"/>
+                        </Ellipse.Effect>
+                    </Ellipse>
+                    
+                    <!-- Celestial Body (Sun/Moon) -->
+                    <Grid x:Name="CelestialBody" Width="20" Height="20" Canvas.Left="250" Canvas.Top="120">
+                        <!-- Sun -->
+                        <Ellipse x:Name="SunVisual" Fill="#FFEE55" Visibility="Visible">
+                            <Ellipse.Effect>
+                                <DropShadowEffect Color="#FFCC00" BlurRadius="30" ShadowDepth="0" Opacity="1"/>
+                            </Ellipse.Effect>
+                        </Ellipse>
+                        
+                        <!-- Moon -->
+                        <Ellipse x:Name="MoonVisual" Fill="White" Visibility="Collapsed">
+                            <Ellipse.Effect>
+                                <DropShadowEffect Color="White" BlurRadius="25" ShadowDepth="0" Opacity="0.9"/>
+                            </Ellipse.Effect>
+                        </Ellipse>
+                    </Grid>
+                </Canvas>
+
+                <!-- Text Overlay -->
+                <!-- Top Left: Phase and Description -->
+                <StackPanel VerticalAlignment="Top" HorizontalAlignment="Left" Margin="25,25,0,0">
+                    <TextBlock x:Name="PhaseText" Text="Day" FontSize="28" FontWeight="SemiBold" Foreground="White">
+                        <TextBlock.Effect>
+                            <DropShadowEffect Color="Black" BlurRadius="8" ShadowDepth="0" Opacity="0.3"/>
+                        </TextBlock.Effect>
+                    </TextBlock>
+                    <TextBlock x:Name="DescriptionText" Text="Mostly clear" FontSize="14" Foreground="#E0FFFFFF" Margin="0,-2,0,0">
+                         <TextBlock.Effect>
+                            <DropShadowEffect Color="Black" BlurRadius="5" ShadowDepth="0" Opacity="0.2"/>
+                        </TextBlock.Effect>
+                    </TextBlock>
+                </StackPanel>
+
+                <!-- Top Right: Time Display -->
+                <TextBlock x:Name="TimeText" Text="16:48" FontSize="32" FontWeight="Light" Foreground="White"
+                           VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,25,25,0">
+                    <TextBlock.Effect>
+                        <DropShadowEffect Color="Black" BlurRadius="8" ShadowDepth="0" Opacity="0.3"/>
+                    </TextBlock.Effect>
+                </TextBlock>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

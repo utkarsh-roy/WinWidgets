@@ -1,0 +1,11 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\WeatherWindow.xaml(220,15): error MC3000: 'The 'Grid' start tag on line 71 position 18 does not match the end tag of 'Border'. Line 220, position 15.' XML is not valid. [C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\WinWidgets.csproj]
+
+Build FAILED.
+
+C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\WeatherWindow.xaml(220,15): error MC3000: 'The 'Grid' start tag on line 71 position 18 does not match the end tag of 'Border'. Line 220, position 15.' XML is not valid. [C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\WinWidgets.csproj]
+    0 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:02.29

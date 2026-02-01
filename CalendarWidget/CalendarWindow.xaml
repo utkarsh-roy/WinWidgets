@@ -1,0 +1,90 @@
+<Window x:Class="WinWidgets.CalendarWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="CalendarWidget" Height="340" Width="340"
+        WindowStyle="None" ResizeMode="CanResize" AllowsTransparency="True" Background="Transparent"
+        Topmost="False" ShowInTaskbar="False" WindowStartupLocation="Manual">
+    
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="0" ResizeBorderThickness="15" GlassFrameThickness="0" CornerRadius="20"/>
+    </WindowChrome.WindowChrome>
+
+    <Border x:Name="MainBorder" CornerRadius="20" Margin="10" Background="White">
+
+
+        <Border.ContextMenu>
+            <ContextMenu>
+                <MenuItem Header="Lock Position" IsCheckable="True" Checked="Lock_Checked" Unchecked="Lock_Unchecked"/>
+                <MenuItem Header="Size">
+                    <MenuItem Header="Tiny (150px)" Tag="150" Click="SetSize_Click"/>
+                    <MenuItem Header="Small (225px)" Tag="225" Click="SetSize_Click"/>
+                    <MenuItem Header="Medium (340px)" Tag="340" Click="SetSize_Click"/>
+                    <MenuItem Header="Large (450px)" Tag="450" Click="SetSize_Click"/>
+                    <MenuItem Header="Extra Large (600px)" Tag="600" Click="SetSize_Click"/>
+                    <MenuItem Header="Huge (800px)" Tag="800" Click="SetSize_Click"/>
+                </MenuItem>
+                <Separator/>
+                <MenuItem Header="Dark Mode" IsCheckable="True" IsChecked="False" Click="DarkMode_Click" x:Name="DarkItem"/>
+                <Separator/>
+                <MenuItem Header="Run on Startup" IsCheckable="True" x:Name="StartupItem" Click="Startup_Click"/>
+                <MenuItem Header="Exit" Click="Exit_Click"/>
+            </ContextMenu>
+        </Border.ContextMenu>
+
+        <Viewbox Stretch="Uniform" Margin="12">
+            <Grid Width="280" Height="260">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="40"/>
+                    <RowDefinition Height="28"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header: Month Year with Navigation -->
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="36"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="36"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <Border Grid.Column="0" Background="Transparent" MouseLeftButtonDown="PrevMonth_Click" Cursor="Hand"
+                            HorizontalAlignment="Center" VerticalAlignment="Center" Width="28" Height="28">
+                        <TextBlock x:Name="PrevBtn" Text="‹" FontSize="20" Foreground="#888" 
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    
+                    <TextBlock x:Name="MonthYearText" Grid.Column="1" Text="July 2022" 
+                               FontSize="18" FontWeight="SemiBold" Foreground="#1A1A1A"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    
+                    <Border Grid.Column="2" Background="Transparent" MouseLeftButtonDown="NextMonth_Click" Cursor="Hand"
+                            HorizontalAlignment="Center" VerticalAlignment="Center" Width="28" Height="28">
+                        <TextBlock x:Name="NextBtn" Text="›" FontSize="20" Foreground="#888" 
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </Grid>
+
+                <!-- Days of Week Headers -->
+                <UniformGrid x:Name="WeekHeaders" Grid.Row="1" Columns="7">
+                    <TextBlock Text="Mon" HorizontalAlignment="Center" Foreground="#888" FontSize="11" FontWeight="Medium"/>
+                    <TextBlock Text="Tue" HorizontalAlignment="Center" Foreground="#888" FontSize="11" FontWeight="Medium"/>
+                    <TextBlock Text="Wed" HorizontalAlignment="Center" Foreground="#888" FontSize="11" FontWeight="Medium"/>
+                    <TextBlock Text="Thu" HorizontalAlignment="Center" Foreground="#888" FontSize="11" FontWeight="Medium"/>
+                    <TextBlock Text="Fri" HorizontalAlignment="Center" Foreground="#888" FontSize="11" FontWeight="Medium"/>
+                    <TextBlock Text="Sat" HorizontalAlignment="Center" Foreground="#888" FontSize="11" FontWeight="Medium"/>
+                    <TextBlock Text="Sun" HorizontalAlignment="Center" Foreground="#888" FontSize="11" FontWeight="Medium"/>
+                </UniformGrid>
+
+                <!-- Date Grid -->
+                <UniformGrid x:Name="DateGrid" Grid.Row="2" Columns="7" Rows="6">
+                    <UniformGrid.RenderTransform>
+                        <TranslateTransform x:Name="GridTransform" X="0"/>
+                    </UniformGrid.RenderTransform>
+                </UniformGrid>
+            </Grid>
+        </Viewbox>
+    </Border>
+</Window>

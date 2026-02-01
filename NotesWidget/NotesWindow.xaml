@@ -1,0 +1,97 @@
+<Window x:Class="WinWidgets.NotesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Notes" Height="300" Width="300"
+        WindowStyle="None" ResizeMode="CanResize" AllowsTransparency="True" Background="Transparent"
+        Topmost="False" ShowInTaskbar="False" WindowStartupLocation="Manual">
+    
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="0" ResizeBorderThickness="8" GlassFrameThickness="0" CornerRadius="12"/>
+    </WindowChrome.WindowChrome>
+
+    <Window.Resources>
+         <Style x:Key="IconBtn" TargetType="Button">
+            <Setter Property="Width" Value="24"/>
+            <Setter Property="Height" Value="24"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="#555"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="4">
+                             <TextBlock Text="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14" FontWeight="Bold"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#20000000"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border x:Name="MainBorder" CornerRadius="12" BorderThickness="1" ClipToBounds="True">
+        <Border.ContextMenu>
+            <ContextMenu>
+                <MenuItem Header="Lock Position" IsCheckable="True" Checked="Lock_Checked" Unchecked="Lock_Unchecked" x:Name="LockItem"/>
+                <MenuItem Header="Run on Startup" IsCheckable="True" x:Name="StartupItem" Click="Startup_Click"/>
+                <Separator/>
+                <MenuItem Header="Rename Note" Click="Rename_Click"/>
+                <MenuItem Header="Dark Mode" IsCheckable="True" Checked="Dark_Checked" Unchecked="Dark_Unchecked"/>
+                <Separator/>
+                <MenuItem Header="Close" Click="Exit_Click"/>
+            </ContextMenu>
+        </Border.ContextMenu>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="36"/> <!-- Toolbar -->
+                <RowDefinition Height="*"/>  <!-- Note -->
+            </Grid.RowDefinitions>
+
+            <!-- Toolbar -->
+            <Border x:Name="ToolbarBorder" Background="#E0E0E0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Drag Handle / Title -->
+                    <Border Grid.Row="0" Background="Transparent" Height="10" Cursor="SizeAll" MouseLeftButtonDown="Header_MouseDown"/>
+                    
+                    <Grid Grid.Row="1" Margin="5,0,5,5">
+                         <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- File Selector -->
+                        <ComboBox x:Name="NoteSelector" FontSize="12"  BorderThickness="0" Background="Transparent" 
+                                  VerticalAlignment="Center" Margin="5,0" SelectionChanged="NoteSelector_SelectionChanged"/>
+
+                        <!-- Add -->
+                        <Button Grid.Column="1" Style="{StaticResource IconBtn}" Content="+" Click="AddNote_Click" ToolTip="New Note"/>
+                        
+                        <!-- Delete -->
+                        <Button Grid.Column="2" Style="{StaticResource IconBtn}" Content="×" Click="DeleteNote_Click" ToolTip="Delete Note" Foreground="Red"/>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- Editor -->
+            <TextBox x:Name="NoteBox" Grid.Row="1"
+                     Background="Transparent" BorderThickness="0"
+                     FontSize="14" FontFamily="Consolas, Segoe UI"
+                     TextWrapping="Wrap" AcceptsReturn="True"
+                     VerticalScrollBarVisibility="Auto"
+                     Padding="8"
+                     TextChanged="NoteBox_TextChanged"/>
+        </Grid>
+    </Border>
+</Window>

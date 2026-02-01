@@ -1,0 +1,28 @@
+# Visual Studio
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# VS Code
+.vscode/
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Archives
+*.zip
+*.rar
+
+# Executables
+*.exe
+*.dll
+*.pdb
+
+# Builds
+FinalBuilds/

@@ -1,0 +1,3 @@
+C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\WeatherWindow.xaml(220,15): error MC3000: 'The 'Grid' start tag on line 71 position 18 does not match the end tag of 'Border'. Line 220, position 15.' XML is not valid. [C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\WinWidgets.csproj]
+
+The build failed. Fix the build errors and run again.

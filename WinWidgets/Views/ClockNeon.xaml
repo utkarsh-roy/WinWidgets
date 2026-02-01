@@ -1,0 +1,96 @@
+<UserControl x:Class="WinWidgets.Views.ClockNeon"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <UserControl.Resources>
+        <Storyboard x:Key="FlickerAnim" RepeatBehavior="Forever" AutoReverse="True" Duration="0:0:4">
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="FlickerLayer" Storyboard.TargetProperty="Opacity">
+                <EasingDoubleKeyFrame KeyTime="0:0:0.1" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="0:0:0.15" Value="0.8"/>
+                <EasingDoubleKeyFrame KeyTime="0:0:0.2" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="0:0:0.3" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="0:0:0.35" Value="0.4"/>
+                <EasingDoubleKeyFrame KeyTime="0:0:0.4" Value="1"/>
+                <EasingDoubleKeyFrame KeyTime="0:0:2" Value="1"/>
+            </DoubleAnimationUsingKeyFrames>
+        </Storyboard>
+    </UserControl.Resources>
+    <UserControl.Triggers>
+        <EventTrigger RoutedEvent="Loaded">
+            <BeginStoryboard Storyboard="{StaticResource FlickerAnim}"/>
+        </EventTrigger>
+    </UserControl.Triggers>
+
+    <Grid Background="#020202">
+        <!-- Background Tube Structure (Unlit segments) -->
+        <Border CornerRadius="150" Background="#080808" BorderBrush="#151515" BorderThickness="1"/>
+
+        <!-- Main Content Holder -->
+        <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+            
+            <!-- LAYER 1: Ambient Glow (Wide/Diffuse) - Background -->
+            <TextBlock Text="{Binding ElementName=MainTimeText, Path=Text}" FontFamily="Consolas" FontSize="80" FontWeight="Bold" Foreground="#00FFD1" Opacity="0.15" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock.Effect>
+                    <BlurEffect Radius="60"/>
+                </TextBlock.Effect>
+            </TextBlock>
+
+            <!-- Flicker Wrapper -->
+            <Grid x:Name="FlickerLayer">
+                <!-- LAYER 2: Primary Bloom (Medium) -->
+                <TextBlock Text="{Binding ElementName=MainTimeText, Path=Text}" FontFamily="Consolas" FontSize="80" FontWeight="Bold" Foreground="#00FFD1" Opacity="0.5" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock.Effect>
+                        <DropShadowEffect Color="#00FFD1" BlurRadius="30" ShadowDepth="0" Opacity="1"/>
+                    </TextBlock.Effect>
+                </TextBlock>
+
+                <!-- LAYER 3: Core (Bright/Sharp) - The Actual Text -->
+                <TextBlock x:Name="MainTimeText" Text="20:45" FontFamily="Consolas" FontSize="80" FontWeight="Bold" Foreground="#E0FFFF" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock.Effect>
+                        <DropShadowEffect Color="White" BlurRadius="8" ShadowDepth="0" Opacity="0.8"/>
+                    </TextBlock.Effect>
+                </TextBlock>
+            </Grid>
+        </Grid>
+
+        <!-- Decorative Elements -->
+        <!-- Outer Ring Glow -->
+        <Ellipse Width="280" Height="280" Stroke="#FF00AA" StrokeThickness="2" Opacity="0.6">
+            <Ellipse.Effect>
+                <DropShadowEffect Color="#FF00AA" BlurRadius="20" ShadowDepth="0"/>
+            </Ellipse.Effect>
+        </Ellipse>
+        
+        <!-- Date in Magenta Neon -->
+        <StackPanel VerticalAlignment="Bottom" Margin="0,0,0,50">
+             <TextBlock x:Name="DateText" Text="CYBER-31" FontFamily="Consolas" FontSize="18" FontWeight="Bold" Foreground="#FF00AA" HorizontalAlignment="Center">
+                <TextBlock.Effect>
+                    <DropShadowEffect Color="#FF00AA" BlurRadius="10" ShadowDepth="0"/>
+                </TextBlock.Effect>
+             </TextBlock>
+        </StackPanel>
+
+        <!-- Scanlines -->
+        <Border CornerRadius="150" Opacity="0.15" IsHitTestVisible="False">
+            <Border.Background>
+                <DrawingBrush Viewport="0,0,4,4" ViewportUnits="Absolute" TileMode="Tile">
+                    <DrawingBrush.Drawing>
+                        <GeometryDrawing Brush="Black">
+                            <GeometryDrawing.Geometry>
+                                <GeometryGroup>
+                                    <RectangleGeometry Rect="0,0,4,2"/>
+                                </GeometryGroup>
+                            </GeometryDrawing.Geometry>
+                        </GeometryDrawing>
+                    </DrawingBrush.Drawing>
+                </DrawingBrush>
+            </Border.Background>
+        </Border>
+
+         <!-- Screen Reflection/Glare -->
+        <Path Data="M 0,0 L 300,0 L 300,150 C 150,200 150,200 0,150 Z" Fill="White" Opacity="0.03" IsHitTestVisible="False" VerticalAlignment="Top"/>
+    </Grid>
+</UserControl>

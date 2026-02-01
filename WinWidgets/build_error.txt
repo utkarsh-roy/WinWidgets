@@ -1,0 +1,11 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\CalendarWindow.xaml(99,149): error MC3072: The property 'LetterSpacing' does not exist in XML namespace 'http://schemas.microsoft.com/winfx/2006/xaml/presentation'. Line 99 Position 149. [C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\WinWidgets.csproj]
+
+Build FAILED.
+
+C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\CalendarWindow.xaml(99,149): error MC3072: The property 'LetterSpacing' does not exist in XML namespace 'http://schemas.microsoft.com/winfx/2006/xaml/presentation'. Line 99 Position 149. [C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\WinWidgets.csproj]
+    0 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:01.20

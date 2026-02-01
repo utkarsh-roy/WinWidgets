@@ -1,0 +1,90 @@
+<Window x:Class="WinWidgets.ControlWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WinWidgets"
+        mc:Ignorable="d"
+        Title="ControlCenter" Height="220" Width="220"
+        WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True" Background="Transparent"
+        Topmost="False" ShowInTaskbar="False" WindowStartupLocation="Manual">
+    
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="0" ResizeBorderThickness="0" GlassFrameThickness="0" CornerRadius="0"/>
+    </WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <!-- ICONS -->
+        <Geometry x:Key="Icon_Battery">M16.67,4H15V2H9V4H7.33C6.6,4 6,4.6 6,5.33V20.67C6,21.4 6.6,22 7.33,22H16.67C17.4,22 18,21.4 18,20.67V5.33C18,4.6 17.4,4 16.67,4Z</Geometry>
+        <Geometry x:Key="Icon_Bolt">M11,15H7L13.5,2V11H17L10.5,24V15Z</Geometry>
+        <Geometry x:Key="Icon_Share">M18,16.08C17.24,16.08 16.56,16.38 16.04,16.85L8.91,12.7C8.96,12.47 9,12.24 9,12C9,11.76 8.96,11.53 8.91,11.3L15.96,7.13C16.5,7.69 17.21,8 18,8A3,3 0 0,0 21,5A3,3 0 0,0 18,2A3,3 0 0,0 15,5C15,5.24 15.04,5.47 15.09,5.7L8.04,9.87C7.5,9.31 6.79,9 6,9A3,3 0 0,0 3,12A3,3 0 0,0 6,15C6.79,15 7.5,14.69 8.04,14.13L15.09,18.3C15.04,18.53 15,18.76 15,19A3,3 0 0,0 18,22A3,3 0 0,0 21,19A3,3 0 0,0 18,16.08Z</Geometry>
+        <Geometry x:Key="Icon_Wifi">M12,21L15.6,16.2C14.6,15.45 13.35,15 12,15C10.65,15 9.4,15.45 8.4,16.2L12,21M12,3C7.95,3 4.21,4.34 1.2,6.6L3,9C5.5,7.12 8.62,6 12,6C15.38,6 18.5,7.12 21,9L22.8,6.6C19.79,4.34 16.05,3 12,3M12,9C9.3,9 6.81,9.89 5,11.4L6.78,13.81C8.13,12.68 9.97,12 12,12C14.03,12 15.87,12.68 17.22,13.81L19,11.4C17.19,9.89 14.7,9 12,9Z</Geometry>
+        <Geometry x:Key="Icon_Bluetooth">M17.71,7.71L12,2H11V9.58L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L11,14.41V22H12L17.71,16.29L13.41,12L17.71,7.71M13,5.83L14.88,7.71L13,9.58V5.83M13,18.17V14.41L14.88,16.29L13,18.17Z</Geometry>
+        
+        <!-- CIRCLE BUTTON STYLE -->
+        <Style x:Key="CircleBtn" TargetType="Button">
+            <Setter Property="Width" Value="80"/>
+            <Setter Property="Height" Value="80"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bg" CornerRadius="20" Background="{TemplateBinding Background}">
+                            <Path Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" 
+                                  Fill="White" Stretch="Uniform" Width="32" Height="32" 
+                                  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bg" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bg" Property="Opacity" Value="0.7"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- COLORS -->
+        <SolidColorBrush x:Key="Col_Green" Color="#34C759"/>
+        <SolidColorBrush x:Key="Col_Purple" Color="#5E5CE6"/>
+        <SolidColorBrush x:Key="Col_Blue" Color="#007AFF"/>
+    </Window.Resources>
+
+    <!-- MAIN CONTAINER - Glassmorphism style -->
+    <Border x:Name="MainBorder" CornerRadius="28" Margin="8">
+        <Border.Background>
+            <SolidColorBrush Color="#1C1C1E" Opacity="0.92"/>
+        </Border.Background>
+        <Border.Effect>
+             <DropShadowEffect BlurRadius="15" Color="Black" Opacity="0.35" ShadowDepth="2"/>
+        </Border.Effect>
+
+        <Border.ContextMenu>
+             <ContextMenu>
+                <MenuItem Header="Lock Position" IsCheckable="True" Checked="Lock_Checked" Unchecked="Lock_Unchecked"/>
+                <MenuItem Header="Run on Startup" IsCheckable="True" x:Name="StartupItem" Click="Startup_Click"/>
+                <Separator/>
+                <MenuItem Header="Close" Click="Exit_Click"/>
+            </ContextMenu>
+        </Border.ContextMenu>
+
+        <!-- 2x2 Grid -->
+        <UniformGrid Columns="2" Rows="2" Margin="10">
+            <!-- Battery -->
+            <Button x:Name="BatteryBtn" Style="{StaticResource CircleBtn}" Background="{StaticResource Col_Green}" Click="Battery_Click" Tag="{StaticResource Icon_Battery}"/>
+            
+            <!-- Nearby Share -->
+            <Button x:Name="ShareBtn" Style="{StaticResource CircleBtn}" Background="{StaticResource Col_Purple}" Click="Share_Click" Tag="{StaticResource Icon_Share}"/>
+            
+            <!-- Wi-Fi -->
+            <Button x:Name="WifiBtn" Style="{StaticResource CircleBtn}" Background="{StaticResource Col_Blue}" Click="Wifi_Click" Tag="{StaticResource Icon_Wifi}"/>
+            
+            <!-- Bluetooth -->
+            <Button x:Name="BtBtn" Style="{StaticResource CircleBtn}" Background="{StaticResource Col_Blue}" Click="Bluetooth_Click" Tag="{StaticResource Icon_Bluetooth}"/>
+        </UniformGrid>
+    </Border>
+</Window>

@@ -1,0 +1,23 @@
+  Determining projects to restore...
+  Restored C:\Users\utkar\OneDrive\Desktop\Widget\ClockWidget\ClockWidget.csproj (in 270 ms).
+C:\Users\utkar\OneDrive\Desktop\Widget\ClockWidget\MainWindow.xaml.cs(56,13): error CS0103: The name 'CheckStartup' does not exist in the current context [C:\Users\utkar\OneDrive\Desktop\Widget\ClockWidget\ClockWidget_vrrwesnu_wpftmp.csproj]
+C:\Users\utkar\OneDrive\Desktop\Widget\ClockWidget\MainWindow.xaml.cs(29,12): warning CS8618: Non-nullable field '_currentView' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [C:\Users\utkar\OneDrive\Desktop\Widget\ClockWidget\ClockWidget_vrrwesnu_wpftmp.csproj]
+C:\Users\utkar\OneDrive\Desktop\Widget\ClockWidget\MainWindow.xaml.cs(175,57): warning CS8602: Dereference of a possibly null reference. [C:\Users\utkar\OneDrive\Desktop\Widget\ClockWidget\ClockWidget_vrrwesnu_wpftmp.csproj]
+C:\Users\utkar\OneDrive\Desktop\Widget\ClockWidget\MainWindow.xaml.cs(179,29): warning CS8602: Dereference of a possibly null reference. [C:\Users\utkar\OneDrive\Desktop\Widget\ClockWidget\ClockWidget_vrrwesnu_wpftmp.csproj]
+C:\Users\utkar\OneDrive\Desktop\Widget\ClockWidget\MainWindow.xaml.cs(180,22): warning CS8602: Dereference of a possibly null reference. [C:\Users\utkar\OneDrive\Desktop\Widget\ClockWidget\ClockWidget_vrrwesnu_wpftmp.csproj]
+C:\Users\utkar\OneDrive\Desktop\Widget\ClockWidget\MainWindow.xaml.cs(196,49): warning CS8604: Possible null reference argument for parameter 'path' in 'DirectoryInfo Directory.CreateDirectory(string path)'. [C:\Users\utkar\OneDrive\Desktop\Widget\ClockWidget\ClockWidget_vrrwesnu_wpftmp.csproj]
+C:\Users\utkar\OneDrive\Desktop\Widget\ClockWidget\MainWindow.xaml.cs(207,41): warning CS8602: Dereference of a possibly null reference. [C:\Users\utkar\OneDrive\Desktop\Widget\ClockWidget\ClockWidget_vrrwesnu_wpftmp.csproj]
+
+Build FAILED.
+
+C:\Users\utkar\OneDrive\Desktop\Widget\ClockWidget\MainWindow.xaml.cs(29,12): warning CS8618: Non-nullable field '_currentView' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [C:\Users\utkar\OneDrive\Desktop\Widget\ClockWidget\ClockWidget_vrrwesnu_wpftmp.csproj]
+C:\Users\utkar\OneDrive\Desktop\Widget\ClockWidget\MainWindow.xaml.cs(175,57): warning CS8602: Dereference of a possibly null reference. [C:\Users\utkar\OneDrive\Desktop\Widget\ClockWidget\ClockWidget_vrrwesnu_wpftmp.csproj]
+C:\Users\utkar\OneDrive\Desktop\Widget\ClockWidget\MainWindow.xaml.cs(179,29): warning CS8602: Dereference of a possibly null reference. [C:\Users\utkar\OneDrive\Desktop\Widget\ClockWidget\ClockWidget_vrrwesnu_wpftmp.csproj]
+C:\Users\utkar\OneDrive\Desktop\Widget\ClockWidget\MainWindow.xaml.cs(180,22): warning CS8602: Dereference of a possibly null reference. [C:\Users\utkar\OneDrive\Desktop\Widget\ClockWidget\ClockWidget_vrrwesnu_wpftmp.csproj]
+C:\Users\utkar\OneDrive\Desktop\Widget\ClockWidget\MainWindow.xaml.cs(196,49): warning CS8604: Possible null reference argument for parameter 'path' in 'DirectoryInfo Directory.CreateDirectory(string path)'. [C:\Users\utkar\OneDrive\Desktop\Widget\ClockWidget\ClockWidget_vrrwesnu_wpftmp.csproj]
+C:\Users\utkar\OneDrive\Desktop\Widget\ClockWidget\MainWindow.xaml.cs(207,41): warning CS8602: Dereference of a possibly null reference. [C:\Users\utkar\OneDrive\Desktop\Widget\ClockWidget\ClockWidget_vrrwesnu_wpftmp.csproj]
+C:\Users\utkar\OneDrive\Desktop\Widget\ClockWidget\MainWindow.xaml.cs(56,13): error CS0103: The name 'CheckStartup' does not exist in the current context [C:\Users\utkar\OneDrive\Desktop\Widget\ClockWidget\ClockWidget_vrrwesnu_wpftmp.csproj]
+    6 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:02.06

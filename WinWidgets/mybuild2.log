@@ -1,0 +1,23 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\MainWindow.xaml.cs(22,12): warning CS8618: Non-nullable field '_currentView' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\WinWidgets_btm1isow_wpftmp.csproj]
+C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\WeatherWindow.xaml.cs(268,30): error CS0246: The type or namespace name 'BitmapImage' could not be found (are you missing a using directive or an assembly reference?) [C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\WinWidgets_btm1isow_wpftmp.csproj]
+C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\PlayerWindow.xaml.cs(20,12): warning CS8618: Non-nullable field '_sessionManager' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\WinWidgets_btm1isow_wpftmp.csproj]
+C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\PlayerWindow.xaml.cs(20,12): warning CS8618: Non-nullable field '_currentSession' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\WinWidgets_btm1isow_wpftmp.csproj]
+C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\WeatherWindow.xaml.cs(366,29): warning CS8601: Possible null reference assignment. [C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\WinWidgets_btm1isow_wpftmp.csproj]
+C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\WeatherWindow.xaml.cs(367,97): warning CS8601: Possible null reference assignment. [C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\WinWidgets_btm1isow_wpftmp.csproj]
+C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\WeatherWindow.xaml.cs(21,18): warning CS0414: The field 'WeatherWindow._isNight' is assigned but its value is never used [C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\WinWidgets_btm1isow_wpftmp.csproj]
+
+Build FAILED.
+
+C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\MainWindow.xaml.cs(22,12): warning CS8618: Non-nullable field '_currentView' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\WinWidgets_btm1isow_wpftmp.csproj]
+C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\PlayerWindow.xaml.cs(20,12): warning CS8618: Non-nullable field '_sessionManager' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\WinWidgets_btm1isow_wpftmp.csproj]
+C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\PlayerWindow.xaml.cs(20,12): warning CS8618: Non-nullable field '_currentSession' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\WinWidgets_btm1isow_wpftmp.csproj]
+C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\WeatherWindow.xaml.cs(366,29): warning CS8601: Possible null reference assignment. [C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\WinWidgets_btm1isow_wpftmp.csproj]
+C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\WeatherWindow.xaml.cs(367,97): warning CS8601: Possible null reference assignment. [C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\WinWidgets_btm1isow_wpftmp.csproj]
+C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\WeatherWindow.xaml.cs(21,18): warning CS0414: The field 'WeatherWindow._isNight' is assigned but its value is never used [C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\WinWidgets_btm1isow_wpftmp.csproj]
+C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\WeatherWindow.xaml.cs(268,30): error CS0246: The type or namespace name 'BitmapImage' could not be found (are you missing a using directive or an assembly reference?) [C:\Users\utkar\OneDrive\Desktop\Widget\WinWidgets\WinWidgets_btm1isow_wpftmp.csproj]
+    6 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:02.50

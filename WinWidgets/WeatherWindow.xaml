@@ -1,0 +1,220 @@
+<Window x:Class="WinWidgets.WeatherWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WinWidgets"
+        mc:Ignorable="d"
+        Title="WeatherWidget" Height="340" Width="340"
+        WindowStyle="None" ResizeMode="CanResize" AllowsTransparency="True" Background="Transparent"
+        Topmost="False" ShowInTaskbar="False" WindowStartupLocation="Manual">
+    
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="0" ResizeBorderThickness="15" GlassFrameThickness="0" CornerRadius="20"/>
+    </WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <!-- Fade Animation for content updates -->
+        <Storyboard x:Key="FadeIn">
+            <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.5"/>
+        </Storyboard>
+        
+        <Style x:Key="RoundButtonStyle" TargetType="Button">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border CornerRadius="15" Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Viewbox Stretch="Uniform">
+        <Grid Width="340" Height="340">
+            <Border x:Name="MainBorder" CornerRadius="20" Margin="10" Background="#F51A1A1E" BorderBrush="#40505055" BorderThickness="1"
+                    RenderTransformOrigin="0.5,0.5">
+                <Border.RenderTransform>
+                    <ScaleTransform x:Name="MainScale" ScaleX="1" ScaleY="1"/>
+                </Border.RenderTransform>
+
+
+                <Border.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="Lock Position" IsCheckable="True" Checked="Lock_Checked" Unchecked="Lock_Unchecked"/>
+                        <MenuItem Header="Refresh" Click="Refresh_Click"/>
+                        
+                        <MenuItem Header="Theme">
+                            <MenuItem Header="Glyph (Cyber)" Tag="Glyph" Click="SetTheme_Click"/>
+                        </MenuItem>
+
+                        <MenuItem Header="Location..." Click="SearchToggle_Click"/>
+
+                         <MenuItem Header="Size">
+                            <MenuItem Header="Tiny (150px)" Tag="150" Click="SetSize_Click"/>
+                            <MenuItem Header="Small (225px)" Tag="225" Click="SetSize_Click"/>
+                            <MenuItem Header="Medium (340px)" Tag="340" Click="SetSize_Click"/>
+                            <MenuItem Header="Large (450px)" Tag="450" Click="SetSize_Click"/>
+                            <MenuItem Header="Extra Large (600px)" Tag="600" Click="SetSize_Click"/>
+                            <MenuItem Header="Huge (800px)" Tag="800" Click="SetSize_Click"/>
+                            <MenuItem Header="Huge (800px)" Tag="800" Click="SetSize_Click"/>
+                        </MenuItem>
+                        <MenuItem Header="Run on Startup" IsCheckable="True" x:Name="StartupItem" Click="Startup_Click"/>
+                        <Separator/>
+                        <MenuItem Header="Exit" Click="Exit_Click"/>
+                    </ContextMenu>
+                </Border.ContextMenu>
+
+
+                <Grid>
+                    <!-- Layer 1: Parallax Map Background -->
+                    <!-- Margin -30 allows it to move 30px without showing edges -->
+                    <Border x:Name="MapBorder" CornerRadius="30" Margin="-30" Opacity="0.9" RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform>
+                            <TranslateTransform x:Name="MapParallax" X="0" Y="0"/>
+                        </Border.RenderTransform>
+                        <Border.Background>
+                            <ImageBrush x:Name="MapBrush" Stretch="UniformToFill"/>
+                        </Border.Background>
+                    </Border>
+
+                <!-- Main Overlay Content Layer -->
+                <Grid>
+                    <!-- ============================================== -->
+                    <!-- LAYOUT 1: HERO (Neo-Glass / Aura)              -->
+                    <!-- ============================================== -->
+                    <Grid x:Name="HeroGrid" Visibility="Visible">
+                         <!-- Glass Gradient Overlay -->
+                        <Border VerticalAlignment="Bottom" Height="220" CornerRadius="0,0,24,24" Margin="1">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Color="#00101010" Offset="0"/>
+                                    <GradientStop Color="#80050505" Offset="0.5"/>
+                                    <GradientStop Color="#F0000000" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                        </Border>
+
+                        <!-- Main Info (Bottom) -->
+                        <Grid VerticalAlignment="Bottom" Margin="25">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" VerticalAlignment="Bottom">
+                                <TextBlock x:Name="HeroLocationText" Text="Loading..." FontSize="32" FontWeight="SemiBold" Foreground="White" TextTrimming="CharacterEllipsis">
+                                    <TextBlock.Effect><DropShadowEffect BlurRadius="20" ShadowDepth="5" Opacity="0.6"/></TextBlock.Effect>
+                                </TextBlock>
+                                <TextBlock x:Name="HeroCountryText" Text="" FontSize="18" FontWeight="Light" Foreground="#DDDDDD" Margin="2,0,0,0">
+                                    <TextBlock.Effect><DropShadowEffect BlurRadius="8" ShadowDepth="1" Opacity="0.5"/></TextBlock.Effect>
+                                </TextBlock>
+                                
+                                <!-- AQI Badge (Small) -->
+                                <Border x:Name="HeroAqiBadge" CornerRadius="6" Padding="8,3" HorizontalAlignment="Left" Margin="2,8,0,0" Visibility="Collapsed" Background="#40000000" BorderBrush="#20FFFFFF" BorderThickness="1">
+                                     <TextBlock x:Name="HeroAqiText" Text="AQI 45" FontSize="12" FontWeight="Medium" Foreground="White"/>
+                                </Border>
+                            </StackPanel>
+
+                            <!-- 3D Temp Pill -->
+                            <Border Grid.Column="1" Background="#40FFFFFF" BorderBrush="#50FFFFFF" BorderThickness="1" CornerRadius="22" Padding="15,8" VerticalAlignment="Bottom" Margin="10,0,0,0">
+                                 <Border.Effect><DropShadowEffect BlurRadius="20" ShadowDepth="10" Opacity="0.25"/></Border.Effect>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Grid x:Name="IconDepthGrid" Margin="0,0,10,0" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                                        <Grid.RenderTransform><TranslateTransform x:Name="IconParallax"/></Grid.RenderTransform>
+                                        <TextBlock x:Name="HeroIconShadow" Text="☀️" FontSize="32" Foreground="Orange" Opacity="0.6"><TextBlock.Effect><BlurEffect Radius="15"/></TextBlock.Effect></TextBlock>
+                                        <TextBlock x:Name="HeroIcon" Text="☀️" FontSize="32" Foreground="White"><TextBlock.Effect><DropShadowEffect BlurRadius="2" ShadowDepth="2" Opacity="0.5"/></TextBlock.Effect></TextBlock>
+                                    </Grid>
+                                     <TextBlock x:Name="HeroTempText" Text="--" FontSize="32" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                        <!-- Hidden Condition Text -->
+                        <TextBlock x:Name="HeroConditionText" Visibility="Collapsed"/>
+                    </Grid>
+
+                    <!-- ============================================== -->
+                    <!-- LAYOUT 2: DETAIL GRID (Dark Matter)            -->
+                    <!-- ============================================== -->
+                    <Grid x:Name="DetailGrid" Visibility="Collapsed" Margin="20">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/> <!-- Header -->
+                            <RowDefinition Height="*"/>    <!-- Center Icon -->
+                            <RowDefinition Height="Auto"/> <!-- Metrics -->
+                        </Grid.RowDefinitions>
+
+                        <!-- Header -->
+                        <StackPanel Grid.Row="0">
+                             <TextBlock x:Name="DetailLocationText" Text="New York" FontSize="20" FontWeight="Bold" Foreground="#FFFFFFFF"/>
+                             <TextBlock x:Name="DetailDateText" Text="Today, 12:00 PM" FontSize="12" Foreground="#80FFFFFF" Margin="0,2,0,0"/>
+                        </StackPanel>
+
+                        <!-- Center Big Icon (Neon) -->
+                        <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+                             <TextBlock x:Name="DetailIcon" Text="🌧️" FontSize="72" HorizontalAlignment="Center" Foreground="White">
+                                 <TextBlock.Effect>
+                                     <DropShadowEffect BlurRadius="40" Color="#50FFFFFF" ShadowDepth="0"/>
+                                 </TextBlock.Effect>
+                             </TextBlock>
+                             <TextBlock x:Name="DetailConditionText" Text="Heavy Rain" FontSize="16" HorizontalAlignment="Center" Foreground="#AAFFFFFF" Margin="0,10,0,0"/>
+                        </StackPanel>
+
+                        <!-- Metrics Grid -->
+                        <UniformGrid Grid.Row="2" Rows="1" Columns="3" Margin="0,20,0,0">
+                            <!-- Temp -->
+                            <Border Background="#10FFFFFF" CornerRadius="12" Margin="4" Padding="10">
+                                <StackPanel>
+                                    <TextBlock Text="Temp" FontSize="10" Foreground="#60FFFFFF"/>
+                                    <TextBlock x:Name="DetailTempText" Text="24°" FontSize="18" FontWeight="Bold" Foreground="White" Margin="0,5,0,0"/>
+                                </StackPanel>
+                            </Border>
+                            <!-- Wind -->
+                            <Border Background="#10FFFFFF" CornerRadius="12" Margin="4" Padding="10">
+                                <StackPanel>
+                                    <TextBlock Text="Wind" FontSize="10" Foreground="#60FFFFFF"/>
+                                    <TextBlock x:Name="DetailWindText" Text="12km/h" FontSize="16" FontWeight="SemiBold" Foreground="White" Margin="0,5,0,0"/>
+                                </StackPanel>
+                            </Border>
+                            <!-- AQI -->
+                            <Border Background="#10FFFFFF" CornerRadius="12" Margin="4" Padding="10">
+                                <StackPanel>
+                                    <TextBlock Text="AQI" FontSize="10" Foreground="#60FFFFFF"/>
+                                    <TextBlock x:Name="DetailAqiText" Text="45" FontSize="18" FontWeight="Bold" Foreground="#50FF50" Margin="0,5,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+                    </Grid>
+
+                    <!-- ============================================== -->
+                    <!-- LAYOUT 3: LIST GRID (Frost)                    -->
+                    <!-- ============================================== -->
+                    <Grid x:Name="ListGrid" Visibility="Collapsed">
+                        <!-- Content for ListGrid will go here -->
+                        <TextBlock Text="List Layout Coming Soon!" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" FontSize="20"/>
+                    </Grid>
+                </Grid>    
+ 
+                     <!-- ============================================== -->
+                     <!-- GLOBAL UI ELEMENTS (Search)                    -->
+                     <!-- ============================================== -->
+                     <Grid VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,20,20,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBox x:Name="SearchBox" Visibility="Collapsed" Width="140" FontSize="14" Margin="0,0,5,0"
+                                     VerticalContentAlignment="Center" Background="#CCFFFFFF" BorderThickness="0" Padding="5,0" 
+                                     KeyDown="SearchBox_KeyDown" LostFocus="SearchBox_LostFocus">
+                                 <TextBox.Resources>
+                                     <Style TargetType="Border"><Setter Property="CornerRadius" Value="10"/></Style>
+                                 </TextBox.Resources>
+                            </TextBox>
+                            <Button Content="🔍" Background="#30000000" Foreground="White" BorderThickness="0" 
+                                    Width="32" Height="32" FontSize="14" Cursor="Hand" Click="SearchToggle_Click"
+                                    Style="{StaticResource RoundButtonStyle}"/>
+                        </StackPanel>
+                    </Grid>
+            </Grid>
+            </Border>
+        </Grid>
+    </Viewbox>
+</Window>
